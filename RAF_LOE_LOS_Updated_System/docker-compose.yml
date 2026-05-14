@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./raf_loe_los.db
+    volumes:
+      - ./backend/app/uploads:/app/app/uploads
+      - ./backend/app/generated:/app/app/generated
+      - ./backend/app/learning_store:/app/app/learning_store
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

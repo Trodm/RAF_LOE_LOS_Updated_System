@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+dist/
+raf_loe_los.db
+backend/app/uploads/*
+backend/app/generated/*
+backend/app/learning_store/*
+!backend/app/uploads/.gitkeep
+!backend/app/generated/.gitkeep
+!backend/app/learning_store/.gitkeep
