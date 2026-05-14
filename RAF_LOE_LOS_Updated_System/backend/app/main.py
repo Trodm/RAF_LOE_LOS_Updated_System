@@ -18,9 +18,41 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title=settings.app_name, version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
-@app.get("/")
+from fastapi.responses import HTMLResponse
+
+@app.get("/", response_class=HTMLResponse)
 def root():
-    return {"system": settings.app_name, "status": "running", "modules": ["IP Report Reader", "AI Learning", "LOE", "LOS", "Word/PDF Reports"]}
+    return """
+    <html>
+    <head>
+        <title>RAF LOE & LOS System</title>
+        <style>
+            body { font-family: Arial; background:#f4f6f8; padding:40px; }
+            .card { background:white; padding:30px; border-radius:12px; max-width:900px; margin:auto; box-shadow:0 4px 12px #ccc; }
+            h1 { color:#0f3b63; }
+            button { padding:14px 22px; margin:10px; border:none; border-radius:8px; background:#0f3b63; color:white; cursor:pointer; }
+            a { color:white; text-decoration:none; }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1>RAF LOE & LOS Calculation and Reporting System</h1>
+            <p>Status: <b>Running Successfully</b></p>
+
+            <h3>System Modules</h3>
+            <ul>
+                <li>IP Report Reader</li>
+                <li>AI Learning from IP Reports and LOE Excel Models</li>
+                <li>Loss of Earnings Calculation</li>
+                <li>Loss of Support Calculation</li>
+                <li>Word and PDF Actuarial Reports</li>
+            </ul>
+
+            <button><a href="/docs">Open System API / Test Modules</a></button>
+        </div>
+    </body>
+    </html>
+    """
 
 @app.post("/cases")
 def create_case(payload: schemas.CaseCreate, db: Session = Depends(get_db)):
